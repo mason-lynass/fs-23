@@ -8,7 +8,7 @@ gem 'rails', '~> 8.1.4'
 # Use postgresql as the database for Active Record
 gem 'pg', '~> 1.1'
 # Use Puma as the app server
-gem 'puma', '~> 5.0'
+gem 'puma', '~> 8.1'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 # gem 'jbuilder', '~> 2.7'
 # Use Redis adapter to run Action Cable in production
@@ -40,12 +40,12 @@ end
 gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
 
 group :development, :test do
-  gem 'rspec-rails', '~> 7.1'
+  gem 'rspec-rails', '~> 8.1'
 end
 
 group :test do
   gem 'rspec-json_expectations'
-  gem 'shoulda-matchers', '>= 4.0'
+  gem 'shoulda-matchers', '~> 8.0'
 end
 
 gem "active_model_serializers", "~> 0.10.12"
