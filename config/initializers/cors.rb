@@ -7,7 +7,8 @@
 
 Rails.application.config.middleware.insert_before 0, Rack::Cors do
   allow do
-    origins 'https://www.fantasysumo.net', 'https://fs-23-phi.vercel.app'
+    origins 'https://www.fantasysumo.net', 'https://fs-23-phi.vercel.app',
+            *(Rails.env.development? ? ['http://localhost:4000'] : [])
 
     resource '*',
       headers: :any,

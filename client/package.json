@@ -7,13 +7,10 @@
     "node": "22.x"
   },
   "dependencies": {
-    "@testing-library/jest-dom": "^5.13.0",
-    "@testing-library/react": "^11.2.7",
-    "@testing-library/user-event": "^12.8.3",
     "@vercel/analytics": "^1.5.0",
     "react": "18.3",
     "react-dom": "18.3",
-    "react-router-dom": "^6.4.5",
+    "react-router-dom": "^6.30.6",
     "react-scripts": "^5.0.1",
     "use-sound": "^4.0.1",
     "web-vitals": "^1.1.2"
@@ -41,5 +38,10 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^5.17.0",
+    "@testing-library/react": "^11.2.7",
+    "@testing-library/user-event": "^12.8.3"
   }
 }
