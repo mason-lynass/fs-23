@@ -4,7 +4,7 @@ class RikishisController < ApplicationController
     end
 
     def show
-        render json: Rikishi.includes(:fantasy_sumo_history).find_by(params[:id])
+        render json: Rikishi.includes(:fantasy_sumo_history).find(params[:id])
     end
 
     def active
@@ -16,7 +16,7 @@ class RikishisController < ApplicationController
     end
 
     def retired
-        render json: Rikishi.includes(:fantasy_sumo_history).where(intai: true)
+        render json: Rikishi.includes(:fantasy_sumo_history).where(retired: true)
     end
 
     def fantasy_eligible
