@@ -6,13 +6,13 @@ require "rails"
 require "active_model/railtie"
 require "active_job/railtie"
 require "active_record/railtie"
-require "active_storage/engine"
+# require "active_storage/engine"
 require "action_controller/railtie"
 require "action_mailer/railtie"
-require "action_mailbox/engine"
-require "action_text/engine"
+# require "action_mailbox/engine"
+# require "action_text/engine"
 require "action_view/railtie"
-require "action_cable/engine"
+# require "action_cable/engine"
 
 # require "sprockets/railtie"
 # require "rails/test_unit/railtie"
@@ -25,7 +25,7 @@ module ReactRailsApiProjectTemplate
   class Application < Rails::Application
     # Adding cookies and session middleware
   config.middleware.use ActionDispatch::Cookies
-  config.middleware.use ActionDispatch::Session::CookieStore, key: '_fantasy_sumo_session', secure: Rails.env.production?, same_site: :none
+  config.middleware.use ActionDispatch::Session::CookieStore, key: '_fantasy_sumo_session', secure: Rails.env.production?, same_site: (Rails.env.production? ? :none : :lax)
 
     # Use SameSite=Strict for all cookies to help protect against CSRF
     # https://owasp.org/www-community/SameSite
