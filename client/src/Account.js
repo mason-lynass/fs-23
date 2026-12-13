@@ -17,18 +17,15 @@ function Account({
   newTeams,
   basho,
 }) {
-  const [oldTeams, setOldTeams] = useState([]);
-  const [oldTeamsLoaded, setOldTeamsLoaded] = useState(false);
+  const [teamRanks, setTeamRanks] = useState([]);
   const [fantasySumoHistories, setFantasySumoHistories] = useState([]);
   const [fsHistoriesLoaded, setFsHistoriesLoaded] = useState(false);
 
   useEffect(() => {
-    fetch(`${API_URL}/old_teams`, { credentials: "include"})
-      .then((r) => r.json())
-      .then((teams) => {
-        setOldTeams(teams);
-        setOldTeamsLoaded(true);
-      });
+    // Where each of this user's previous teams placed, computed on the server
+    fetch(`${API_URL}/old_teams/ranks`, { credentials: "include"})
+      .then((r) => (r.ok ? r.json() : []))
+      .then((ranks) => setTeamRanks(ranks));
 
     // Fetch fantasy sumo histories only when Account component loads
     fetch(`${API_URL}/fantasy_sumo_histories`, { credentials: "include"})
@@ -168,7 +165,7 @@ function Account({
             <PreviousTeams
               user={user}
               rikishi={rikishi}
-              teams={oldTeams}
+              teamRanks={teamRanks}
               fantasySumoHistories={fantasySumoHistories}
               basho={basho}
             />
@@ -182,7 +179,7 @@ function Account({
     setUser,
     renderCurrentBashoTeam,
     rikishi,
-    oldTeams,
+    teamRanks,
     fantasySumoHistories,
     basho,
   ]);

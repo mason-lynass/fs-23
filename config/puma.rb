@@ -27,11 +27,14 @@ pidfile ENV.fetch("PIDFILE") { "tmp/pids/server.pid" }
 # Specifies the number of `workers` to boot in clustered mode.
 # Workers are forked web server processes. If using threads and workers together
 # the concurrency of the application would be max `threads` * `workers`.
-# Workers do not work on JRuby or Windows (both of which do not support
-# processes).
 #
-# Workers are only used in production: forking crashes on macOS in development.
-workers ENV.fetch("WEB_CONCURRENCY") { ENV.fetch("RAILS_ENV", "development") == "production" ? 4 : 0 }
+# The default, 0, runs Puma as a single process whose threads (above) handle
+# concurrent requests. That uses about 200MB for this app, which fits Render's
+# 512MB Starter plan. To add workers, set WEB_CONCURRENCY on Render; each one
+# adds roughly another 200MB, and only helps on a plan with a full CPU or more.
+# (Puma treats 1 worker as 2 processes, a manager plus the worker, so 0 is the
+# leaner way to run "one worker".)
+workers ENV.fetch("WEB_CONCURRENCY") { 0 }
 
 # Use the `preload_app!` method when specifying a `workers` number.
 # This directive tells Puma to first boot the application and load code
