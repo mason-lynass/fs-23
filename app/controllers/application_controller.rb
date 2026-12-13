@@ -9,14 +9,6 @@ class ApplicationController < ActionController::API
 
   before_action :check_origin
 
-  def fallback_index_html
-    render file: 'public/index.html'
-  end
-
-  def index
-    render file: 'public/index.html'
-  end
-
   private
 
   def check_origin

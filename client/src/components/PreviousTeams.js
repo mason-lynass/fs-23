@@ -1,12 +1,10 @@
 import { useMemo, useCallback } from "react";
 
-function PreviousTeams({ user, teams, fantasySumoHistories, basho }) {
-  // Memoize the getFilteredTeams function to filter teams by basho
-  const getFilteredTeams = useCallback(
-    (teamBasho) => {
-      return teams.filter((team) => team.basho === teamBasho);
-    },
-    [teams]
+function PreviousTeams({ user, teamRanks, fantasySumoHistories, basho }) {
+  // Look up where the user's team placed in a basho ({ rank, team_count })
+  const getTeamRank = useCallback(
+    (teamBasho) => teamRanks.find((r) => r.basho === teamBasho),
+    [teamRanks]
   );
 
   const usersOldTeams = user.old_teams.sort((a, b) => b.basho - a.basho);
@@ -53,19 +51,8 @@ function PreviousTeams({ user, teams, fantasySumoHistories, basho }) {
             (actualTeam[5]?.[temp] || 0)),
       };
 
-      // Get other teams from the same basho
-      const otherTeams = getFilteredTeams(team.basho);
-
-      // Sort other teams by final_score
-      const sortedOtherTeams = otherTeams.sort(
-        (a, b) => b.final_score - a.final_score
-      );
-
-      // Get the team's position among the sorted teams
-      const teamPosition =
-        sortedOtherTeams.findIndex(
-          (sortedTeam) => sortedTeam.user.username === user.username
-        ) + 1;
+      // Where this team placed among all teams in the same basho
+      const teamRank = getTeamRank(team.basho);
 
       return (
         <div id="fullOneTeam" key={team.basho}>
@@ -74,10 +61,10 @@ function PreviousTeams({ user, teams, fantasySumoHistories, basho }) {
             <div id="oneTeamRank">
               <h2>{team.final_score} points</h2>
               <hr />
-              {teams.length > 0 ? (
+              {teamRank ? (
                 <>
-                  <h2>#{teamPosition} of</h2>
-                  <h2>{otherTeams.length} teams</h2>
+                  <h2>#{teamRank.rank} of</h2>
+                  <h2>{teamRank.team_count} teams</h2>
                 </>
               ) : (
                 ""
@@ -117,7 +104,7 @@ function PreviousTeams({ user, teams, fantasySumoHistories, basho }) {
         </div>
       );
     });
-  }, [fantasySumoHistories, getFilteredTeams, user.username, teams.length, usersOldTeams]);
+  }, [fantasySumoHistories, getTeamRank, usersOldTeams]);
 
   return (
     <div>

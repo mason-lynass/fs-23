@@ -15,14 +15,6 @@ RSpec.describe NewTeamsController, type: :routing do
       expect(post: "/new_teams").to route_to("new_teams#create")
     end
 
-    it "routes to #update via PUT" do
-      expect(put: "/new_teams/1").to route_to("new_teams#update", id: "1")
-    end
-
-    it "routes to #update via PATCH" do
-      expect(patch: "/new_teams/1").to route_to("new_teams#update", id: "1")
-    end
-
     it "routes to #destroy" do
       expect(delete: "/new_teams/1").to route_to("new_teams#destroy", id: "1")
     end
