@@ -73,7 +73,7 @@ function RLargeMobile({ clickedRikishi, userTeam, setUserTeam, handleCloseMobile
                         <p> Yusho: {rikishi.yusho}</p>
                         <p> special prizes: {totalSansho}</p>
                         <p>Kinboshi: {rikishi.kinboshi}</p>
-                        <p>FS points last basho: {rikishi.b202609}</p>
+                        <p>FS points last basho: {rikishi.b202611}</p>
 
                     </div>
                 </div>
